@@ -43,28 +43,73 @@ Setting $E = 0$, $K = 1$ recovers Zhang et al.
 
 ## Results
 
-Four examples from the paper (Fig. 2 and Fig. 4), with VIS/NIR pairs from the EPFL RGB-NIR Scene Dataset. Columns:
-original VIS, NIR, our mask WRM\* ($E = 0.5$), Zhang et al. ($E = 0$, $K = 1$), and our method ($E = 0.5$, $K = 4$).
-Click any image to view it at full resolution.
+Four examples from the paper (Fig. 2 and Fig. 4), with VIS/NIR pairs from the EPFL RGB-NIR Scene Dataset: the
+original VIS and NIR images, our mask WRM\* ($E = 0.5$), Zhang et al. ($E = 0$, $K = 1$), and our method
+($E = 0.5$, $K = 4$). Click any image to view it at full resolution.
 
-| | VIS | NIR | WRM\* | Zhang et al. | **Ours** |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Tree** | <img src="examples/inputs/0000_country_rgb.png" width="170"> | <img src="examples/inputs/0000_country_nir.png" width="170"> | <img src="examples/results/0000_country/wrm_star_E0.5.png" width="170"> | <img src="examples/results/0000_country/K1_E0.png" width="170"> | <img src="examples/results/0000_country/K4_E0.5.png" width="170"> |
-| **Wall** | <img src="examples/inputs/0005_oldbuilding_rgb.png" width="170"> | <img src="examples/inputs/0005_oldbuilding_nir.png" width="170"> | <img src="examples/results/0005_oldbuilding/wrm_star_E0.5.png" width="170"> | <img src="examples/results/0005_oldbuilding/K1_E0.png" width="170"> | <img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="170"> |
-| **Road** | <img src="examples/inputs/0012_street_rgb.png" width="170"> | <img src="examples/inputs/0012_street_nir.png" width="170"> | <img src="examples/results/0012_street/wrm_star_E0.5.png" width="170"> | <img src="examples/results/0012_street/K1_E0.png" width="170"> | <img src="examples/results/0012_street/K4_E0.5.png" width="170"> |
-| **Apartment** | <img src="examples/inputs/0069_urban_rgb.png" width="170"> | <img src="examples/inputs/0069_urban_nir.png" width="170"> | <img src="examples/results/0069_urban/wrm_star_E0.5.png" width="170"> | <img src="examples/results/0069_urban/K1_E0.png" width="170"> | <img src="examples/results/0069_urban/K4_E0.5.png" width="170"> |
+#### Tree
 
-What to look for:
+The trees cast strong shadows onto the road and grass, and the bus stops behind them are in shadow. Our method makes the shadowed regions (tree bark, bus stop interior) much brighter and clearer, and the leaves gain definition from the NIR image.
 
-- **Tree:** the trees cast strong shadows onto the road and grass, and the bus stops behind them are in shadow.
-  Our method makes the shadowed regions (tree bark, bus stop interior) much brighter and clearer, and the leaves
-  gain definition from the NIR image.
-- **Wall:** shadows next to an extremely saturated area. Our method recovers information from the saturated
-  region; the shadowed parts are darkened by the histogram matching step, a case left for future research.
-- **Road:** much more detail is visible in the dark shrubbery behind the fence on the right, where the WRM\*
-  strongly weights the NIR image.
-- **Apartment:** the wooden boards and supports around the second window from the right on the top floor are
-  well defined in the NIR image but not in the VIS image; they become visible in our enhanced image.
+<table>
+<tr>
+<td colspan="2" align="center"><img src="examples/inputs/0000_country_rgb.png" width="250"><br>VIS</td>
+<td colspan="2" align="center"><img src="examples/inputs/0000_country_nir.png" width="250"><br>NIR</td>
+<td colspan="2" align="center"><img src="examples/results/0000_country/wrm_star_E0.5.png" width="250"><br>WRM* (E = 0.5)</td>
+</tr>
+<tr>
+<td colspan="3" align="center"><img src="examples/results/0000_country/K1_E0.png" width="380"><br>Zhang et al. (E = 0, K = 1)</td>
+<td colspan="3" align="center"><img src="examples/results/0000_country/K4_E0.5.png" width="380"><br><b>Ours (E = 0.5, K = 4)</b></td>
+</tr>
+</table>
+
+#### Wall
+
+Shadows next to an extremely saturated area. Our method recovers information from the saturated region; the shadowed parts are darkened by the histogram matching step, a case left for future research.
+
+<table>
+<tr>
+<td colspan="2" align="center"><img src="examples/inputs/0005_oldbuilding_rgb.png" width="250"><br>VIS</td>
+<td colspan="2" align="center"><img src="examples/inputs/0005_oldbuilding_nir.png" width="250"><br>NIR</td>
+<td colspan="2" align="center"><img src="examples/results/0005_oldbuilding/wrm_star_E0.5.png" width="250"><br>WRM* (E = 0.5)</td>
+</tr>
+<tr>
+<td colspan="3" align="center"><img src="examples/results/0005_oldbuilding/K1_E0.png" width="380"><br>Zhang et al. (E = 0, K = 1)</td>
+<td colspan="3" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="380"><br><b>Ours (E = 0.5, K = 4)</b></td>
+</tr>
+</table>
+
+#### Road
+
+Much more detail is visible in the dark shrubbery behind the fence on the right, where the WRM\* strongly weights the NIR image.
+
+<table>
+<tr>
+<td colspan="2" align="center"><img src="examples/inputs/0012_street_rgb.png" width="250"><br>VIS</td>
+<td colspan="2" align="center"><img src="examples/inputs/0012_street_nir.png" width="250"><br>NIR</td>
+<td colspan="2" align="center"><img src="examples/results/0012_street/wrm_star_E0.5.png" width="250"><br>WRM* (E = 0.5)</td>
+</tr>
+<tr>
+<td colspan="3" align="center"><img src="examples/results/0012_street/K1_E0.png" width="380"><br>Zhang et al. (E = 0, K = 1)</td>
+<td colspan="3" align="center"><img src="examples/results/0012_street/K4_E0.5.png" width="380"><br><b>Ours (E = 0.5, K = 4)</b></td>
+</tr>
+</table>
+
+#### Apartment
+
+The wooden boards and supports around the second window from the right on the top floor are well defined in the NIR image but not in the VIS image; they become visible in our enhanced image.
+
+<table>
+<tr>
+<td colspan="2" align="center"><img src="examples/inputs/0069_urban_rgb.png" width="250"><br>VIS</td>
+<td colspan="2" align="center"><img src="examples/inputs/0069_urban_nir.png" width="250"><br>NIR</td>
+<td colspan="2" align="center"><img src="examples/results/0069_urban/wrm_star_E0.5.png" width="250"><br>WRM* (E = 0.5)</td>
+</tr>
+<tr>
+<td colspan="3" align="center"><img src="examples/results/0069_urban/K1_E0.png" width="380"><br>Zhang et al. (E = 0, K = 1)</td>
+<td colspan="3" align="center"><img src="examples/results/0069_urban/K4_E0.5.png" width="380"><br><b>Ours (E = 0.5, K = 4)</b></td>
+</tr>
+</table>
 
 ### Effect of the number of wavelet steps $K$ ($E = 0.5$)
 
@@ -72,12 +117,57 @@ Increasing $K$ compounds the transfer of contrast and texture from the NIR image
 areas such as tree leaves gain much more definition. Increasing $K$ too much (e.g. $K = 8$) can introduce
 artifacts in some images, while images without much added NIR information barely change even for large $K$.
 
-| | K = 1 | K = 2 | K = 4 | K = 8 |
-|:-:|:-:|:-:|:-:|:-:|
-| **Tree** | <img src="examples/results/0000_country/K1_E0.5.png" width="150"> | <img src="examples/results/0000_country/K2_E0.5.png" width="150"> | <img src="examples/results/0000_country/K4_E0.5.png" width="150"> | <img src="examples/results/0000_country/K8_E0.5.png" width="150"> |
-| **Wall** | <img src="examples/results/0005_oldbuilding/K1_E0.5.png" width="150"> | <img src="examples/results/0005_oldbuilding/K2_E0.5.png" width="150"> | <img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="150"> | <img src="examples/results/0005_oldbuilding/K8_E0.5.png" width="150"> |
-| **Road** | <img src="examples/results/0012_street/K1_E0.5.png" width="150"> | <img src="examples/results/0012_street/K2_E0.5.png" width="150"> | <img src="examples/results/0012_street/K4_E0.5.png" width="150"> | <img src="examples/results/0012_street/K8_E0.5.png" width="150"> |
-| **Apartment** | <img src="examples/results/0069_urban/K1_E0.5.png" width="150"> | <img src="examples/results/0069_urban/K2_E0.5.png" width="150"> | <img src="examples/results/0069_urban/K4_E0.5.png" width="150"> | <img src="examples/results/0069_urban/K8_E0.5.png" width="150"> |
+#### Tree
+
+<table>
+<tr>
+<td colspan="1" align="center"><img src="examples/results/0000_country/K1_E0.5.png" width="380"><br>K = 1</td>
+<td colspan="1" align="center"><img src="examples/results/0000_country/K2_E0.5.png" width="380"><br>K = 2</td>
+</tr>
+<tr>
+<td colspan="1" align="center"><img src="examples/results/0000_country/K4_E0.5.png" width="380"><br>K = 4</td>
+<td colspan="1" align="center"><img src="examples/results/0000_country/K8_E0.5.png" width="380"><br>K = 8</td>
+</tr>
+</table>
+
+#### Wall
+
+<table>
+<tr>
+<td colspan="1" align="center"><img src="examples/results/0005_oldbuilding/K1_E0.5.png" width="380"><br>K = 1</td>
+<td colspan="1" align="center"><img src="examples/results/0005_oldbuilding/K2_E0.5.png" width="380"><br>K = 2</td>
+</tr>
+<tr>
+<td colspan="1" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="380"><br>K = 4</td>
+<td colspan="1" align="center"><img src="examples/results/0005_oldbuilding/K8_E0.5.png" width="380"><br>K = 8</td>
+</tr>
+</table>
+
+#### Road
+
+<table>
+<tr>
+<td colspan="1" align="center"><img src="examples/results/0012_street/K1_E0.5.png" width="380"><br>K = 1</td>
+<td colspan="1" align="center"><img src="examples/results/0012_street/K2_E0.5.png" width="380"><br>K = 2</td>
+</tr>
+<tr>
+<td colspan="1" align="center"><img src="examples/results/0012_street/K4_E0.5.png" width="380"><br>K = 4</td>
+<td colspan="1" align="center"><img src="examples/results/0012_street/K8_E0.5.png" width="380"><br>K = 8</td>
+</tr>
+</table>
+
+#### Apartment
+
+<table>
+<tr>
+<td colspan="1" align="center"><img src="examples/results/0069_urban/K1_E0.5.png" width="380"><br>K = 1</td>
+<td colspan="1" align="center"><img src="examples/results/0069_urban/K2_E0.5.png" width="380"><br>K = 2</td>
+</tr>
+<tr>
+<td colspan="1" align="center"><img src="examples/results/0069_urban/K4_E0.5.png" width="380"><br>K = 4</td>
+<td colspan="1" align="center"><img src="examples/results/0069_urban/K8_E0.5.png" width="380"><br>K = 8</td>
+</tr>
+</table>
 
 ### Effect of the shadow enhancement level $E$ ($K = 4$)
 
@@ -85,12 +175,61 @@ $E = 0$ uses Zhang's WRM; as $E$ increases, the shadow areas found by the shadow
 clearer. Most images benefit from low values ($E = 0.25$), some improve further with higher $E$, and $E = 1$ can
 create unnatural lighting in some areas.
 
-| | E = 0 | E = 0.25 | E = 0.5 | E = 0.75 | E = 1 |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Tree** | <img src="examples/results/0000_country/K4_E0.png" width="130"> | <img src="examples/results/0000_country/K4_E0.25.png" width="130"> | <img src="examples/results/0000_country/K4_E0.5.png" width="130"> | <img src="examples/results/0000_country/K4_E0.75.png" width="130"> | <img src="examples/results/0000_country/K4_E1.png" width="130"> |
-| **Wall** | <img src="examples/results/0005_oldbuilding/K4_E0.png" width="130"> | <img src="examples/results/0005_oldbuilding/K4_E0.25.png" width="130"> | <img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="130"> | <img src="examples/results/0005_oldbuilding/K4_E0.75.png" width="130"> | <img src="examples/results/0005_oldbuilding/K4_E1.png" width="130"> |
-| **Road** | <img src="examples/results/0012_street/K4_E0.png" width="130"> | <img src="examples/results/0012_street/K4_E0.25.png" width="130"> | <img src="examples/results/0012_street/K4_E0.5.png" width="130"> | <img src="examples/results/0012_street/K4_E0.75.png" width="130"> | <img src="examples/results/0012_street/K4_E1.png" width="130"> |
-| **Apartment** | <img src="examples/results/0069_urban/K4_E0.png" width="130"> | <img src="examples/results/0069_urban/K4_E0.25.png" width="130"> | <img src="examples/results/0069_urban/K4_E0.5.png" width="130"> | <img src="examples/results/0069_urban/K4_E0.75.png" width="130"> | <img src="examples/results/0069_urban/K4_E1.png" width="130"> |
+#### Tree
+
+<table>
+<tr>
+<td colspan="2" align="center"><img src="examples/results/0000_country/K4_E0.png" width="250"><br>E = 0</td>
+<td colspan="2" align="center"><img src="examples/results/0000_country/K4_E0.25.png" width="250"><br>E = 0.25</td>
+<td colspan="2" align="center"><img src="examples/results/0000_country/K4_E0.5.png" width="250"><br>E = 0.5</td>
+</tr>
+<tr>
+<td colspan="3" align="center"><img src="examples/results/0000_country/K4_E0.75.png" width="380"><br>E = 0.75</td>
+<td colspan="3" align="center"><img src="examples/results/0000_country/K4_E1.png" width="380"><br>E = 1</td>
+</tr>
+</table>
+
+#### Wall
+
+<table>
+<tr>
+<td colspan="2" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.png" width="250"><br>E = 0</td>
+<td colspan="2" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.25.png" width="250"><br>E = 0.25</td>
+<td colspan="2" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="250"><br>E = 0.5</td>
+</tr>
+<tr>
+<td colspan="3" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.75.png" width="380"><br>E = 0.75</td>
+<td colspan="3" align="center"><img src="examples/results/0005_oldbuilding/K4_E1.png" width="380"><br>E = 1</td>
+</tr>
+</table>
+
+#### Road
+
+<table>
+<tr>
+<td colspan="2" align="center"><img src="examples/results/0012_street/K4_E0.png" width="250"><br>E = 0</td>
+<td colspan="2" align="center"><img src="examples/results/0012_street/K4_E0.25.png" width="250"><br>E = 0.25</td>
+<td colspan="2" align="center"><img src="examples/results/0012_street/K4_E0.5.png" width="250"><br>E = 0.5</td>
+</tr>
+<tr>
+<td colspan="3" align="center"><img src="examples/results/0012_street/K4_E0.75.png" width="380"><br>E = 0.75</td>
+<td colspan="3" align="center"><img src="examples/results/0012_street/K4_E1.png" width="380"><br>E = 1</td>
+</tr>
+</table>
+
+#### Apartment
+
+<table>
+<tr>
+<td colspan="2" align="center"><img src="examples/results/0069_urban/K4_E0.png" width="250"><br>E = 0</td>
+<td colspan="2" align="center"><img src="examples/results/0069_urban/K4_E0.25.png" width="250"><br>E = 0.25</td>
+<td colspan="2" align="center"><img src="examples/results/0069_urban/K4_E0.5.png" width="250"><br>E = 0.5</td>
+</tr>
+<tr>
+<td colspan="3" align="center"><img src="examples/results/0069_urban/K4_E0.75.png" width="380"><br>E = 0.75</td>
+<td colspan="3" align="center"><img src="examples/results/0069_urban/K4_E1.png" width="380"><br>E = 1</td>
+</tr>
+</table>
 
 ### More examples
 
@@ -278,6 +417,3 @@ If you use this code, please cite:
 - Base algorithm: X. Zhang, T. Sim and X. Miao, "Enhancing photographs with near infra-red images", CVPR 2008.
 - Shadow detection: D. Rüfenacht, C. Fredembach and S. Süsstrunk, "Automatic and accurate shadow detection using
   near-infrared information", IEEE TPAMI, 2013.
-- Bilateral filter parameters: S. Bae, S. Paris and F. Durand, "Two-scale tone management for photographic look",
-  ACM TOG, 2006.
-- LPIPS: R. Zhang et al., "The unreasonable effectiveness of deep features as a perceptual metric", CVPR 2018.
