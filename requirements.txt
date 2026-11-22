@@ -1,0 +1,17 @@
+# Core algorithm (fusion/enhance.py, fusion/shadow_detect.py)
+numpy>=1.23,<2
+opencv-python>=4.6
+PyWavelets>=1.4
+scikit-image>=0.20
+scipy>=1.9
+Pillow>=9.0
+
+# Metrics (fusion/metrics.py): LPIPS needs PyTorch
+torch>=1.13
+torchvision>=0.14
+lpips>=0.1.4
+
+# Plotting the KDE histograms (plot_kde.py)
+pandas>=1.5
+matplotlib>=3.6
+seaborn>=0.12
