@@ -3,7 +3,7 @@
 **Gustavo V. B. Fonseca, Pierre Moulin**
 University of Illinois Urbana-Champaign, Department of Electrical and Computer Engineering
 
-IEEE International Symposium on Multimedia (ISM) 2026 · [Paper (PDF)](paper/Fonseca_Moulin_ISM2026.pdf)
+IEEE International Symposium on Multimedia (ISM) 2026 · Paper: link TBD
 
 ---
 
@@ -232,8 +232,6 @@ on a CPU, mostly for LPIPS; add `--no-lpips` for a much faster run.
 
 ```
 FusionVisNirEnhancement/
-├── paper/
-│   └── Fonseca_Moulin_ISM2026.pdf   # the paper
 ├── fusion/                          # the algorithm as a Python package
 │   ├── enhance.py                   # multi-step wavelet fusion: WRM*, Transfer Contrast, Transfer Texture
 │   ├── shadow_detect.py             # NIR-based shadow detection (Rüfenacht et al.)
