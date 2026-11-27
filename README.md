@@ -3,7 +3,7 @@
 **Gustavo V. B. Fonseca, Pierre Moulin**
 University of Illinois Urbana-Champaign, Department of Electrical and Computer Engineering
 
-IEEE International Symposium on Multimedia (ISM) 2026 · Paper: link TBD
+IEEE International Symposium on Multimedia (ISM) 2026 · Paper: link to IEEExplore TDB, 7-page extended paper TBD
 
 ---
 
@@ -41,7 +41,16 @@ shadows and haze. Our method builds on the algorithm of Zhang et al. (CVPR 2008)
 The algorithm only modifies the brightness (V) channel; hue and saturation of the VIS image are left unchanged.
 Setting $E = 0$, $K = 1$ recovers Zhang et al.
 
+More details can be found in the 4-page ISM'26 paper or in its extended 7-page version. 
+
 ## Results
+
+High-resolution examples illustrated and discussed in papers.
+   Tree hyperlink
+   small pic
+   Wall ....
+   
+High-resolution further examples.
 
 Four examples from the paper (Fig. 2 and Fig. 4), with VIS/NIR pairs from the EPFL RGB-NIR Scene Dataset: the
 original VIS and NIR images, our mask WRM\* ($E = 0.5$), Zhang et al. ($E = 0$, $K = 1$), and our method
