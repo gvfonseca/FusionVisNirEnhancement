@@ -45,218 +45,32 @@ More details can be found in the 4-page ISM'26 paper or in its extended 7-page v
 
 ## Results
 
-High-resolution examples illustrated and discussed in papers.
-   Tree hyperlink
-   small pic
-   Wall ....
-   
-High-resolution further examples.
+Click an example to open its page, with the VIS/NIR pair, our mask WRM\*, Zhang et al. vs. ours, the effect of
+the number of wavelet steps $K$ and of the shadow enhancement level $E$, and the metrics for every setting. All
+images are high resolution, from the EPFL RGB-NIR Scene Dataset; thumbnails show our result ($E = 0.5$, $K = 4$).
 
-Four examples from the paper (Fig. 2 and Fig. 4), with VIS/NIR pairs from the EPFL RGB-NIR Scene Dataset: the
-original VIS and NIR images, our mask WRM\* ($E = 0.5$), Zhang et al. ($E = 0$, $K = 1$), and our method
-($E = 0.5$, $K = 4$). Click any image to view it at full resolution.
-
-#### Tree
-
-The trees cast strong shadows onto the road and grass, and the bus stops behind them are in shadow. Our method makes the shadowed regions (tree bark, bus stop interior) much brighter and clearer, and the leaves gain definition from the NIR image.
+### Examples illustrated and discussed in the paper
 
 <table>
 <tr>
-<td colspan="2" align="center"><img src="examples/inputs/0000_country_rgb.png" width="250"><br>VIS</td>
-<td colspan="2" align="center"><img src="examples/inputs/0000_country_nir.png" width="250"><br>NIR</td>
-<td colspan="2" align="center"><img src="examples/results/0000_country/wrm_star_E0.5.png" width="250"><br>WRM* (E = 0.5)</td>
-</tr>
-<tr>
-<td colspan="3" align="center"><img src="examples/results/0000_country/K1_E0.png" width="380"><br>Zhang et al. (E = 0, K = 1)</td>
-<td colspan="3" align="center"><img src="examples/results/0000_country/K4_E0.5.png" width="380"><br><b>Ours (E = 0.5, K = 4)</b></td>
+<td align="center"><a href="examples/results/0000_country/README.md"><img src="examples/results/0000_country/K4_E0.5.png" width="190"><br><b>Tree</b></a></td>
+<td align="center"><a href="examples/results/0005_oldbuilding/README.md"><img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="190"><br><b>Wall</b></a></td>
+<td align="center"><a href="examples/results/0012_street/README.md"><img src="examples/results/0012_street/K4_E0.5.png" width="190"><br><b>Road</b></a></td>
+<td align="center"><a href="examples/results/0069_urban/README.md"><img src="examples/results/0069_urban/K4_E0.5.png" width="190"><br><b>Apartment</b></a></td>
 </tr>
 </table>
 
-#### Wall
-
-Shadows next to an extremely saturated area. Our method recovers information from the saturated region; the shadowed parts are darkened by the histogram matching step, a case left for future research.
+### Further examples
 
 <table>
 <tr>
-<td colspan="2" align="center"><img src="examples/inputs/0005_oldbuilding_rgb.png" width="250"><br>VIS</td>
-<td colspan="2" align="center"><img src="examples/inputs/0005_oldbuilding_nir.png" width="250"><br>NIR</td>
-<td colspan="2" align="center"><img src="examples/results/0005_oldbuilding/wrm_star_E0.5.png" width="250"><br>WRM* (E = 0.5)</td>
-</tr>
-<tr>
-<td colspan="3" align="center"><img src="examples/results/0005_oldbuilding/K1_E0.png" width="380"><br>Zhang et al. (E = 0, K = 1)</td>
-<td colspan="3" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="380"><br><b>Ours (E = 0.5, K = 4)</b></td>
+<td align="center"><a href="examples/results/0000_mountain/README.md"><img src="examples/results/0000_mountain/K4_E0.5.png" width="190"><br><b>Mountain</b></a></td>
+<td align="center"><a href="examples/results/0006_urban/README.md"><img src="examples/results/0006_urban/K4_E0.5.png" width="190"><br><b>Building</b></a></td>
+<td align="center"><a href="examples/results/0050_forest/README.md"><img src="examples/results/0050_forest/K4_E0.5.png" width="190"><br><b>Forest</b></a></td>
 </tr>
 </table>
 
-#### Road
-
-Much more detail is visible in the dark shrubbery behind the fence on the right, where the WRM\* strongly weights the NIR image.
-
-<table>
-<tr>
-<td colspan="2" align="center"><img src="examples/inputs/0012_street_rgb.png" width="250"><br>VIS</td>
-<td colspan="2" align="center"><img src="examples/inputs/0012_street_nir.png" width="250"><br>NIR</td>
-<td colspan="2" align="center"><img src="examples/results/0012_street/wrm_star_E0.5.png" width="250"><br>WRM* (E = 0.5)</td>
-</tr>
-<tr>
-<td colspan="3" align="center"><img src="examples/results/0012_street/K1_E0.png" width="380"><br>Zhang et al. (E = 0, K = 1)</td>
-<td colspan="3" align="center"><img src="examples/results/0012_street/K4_E0.5.png" width="380"><br><b>Ours (E = 0.5, K = 4)</b></td>
-</tr>
-</table>
-
-#### Apartment
-
-The wooden boards and supports around the second window from the right on the top floor are well defined in the NIR image but not in the VIS image; they become visible in our enhanced image.
-
-<table>
-<tr>
-<td colspan="2" align="center"><img src="examples/inputs/0069_urban_rgb.png" width="250"><br>VIS</td>
-<td colspan="2" align="center"><img src="examples/inputs/0069_urban_nir.png" width="250"><br>NIR</td>
-<td colspan="2" align="center"><img src="examples/results/0069_urban/wrm_star_E0.5.png" width="250"><br>WRM* (E = 0.5)</td>
-</tr>
-<tr>
-<td colspan="3" align="center"><img src="examples/results/0069_urban/K1_E0.png" width="380"><br>Zhang et al. (E = 0, K = 1)</td>
-<td colspan="3" align="center"><img src="examples/results/0069_urban/K4_E0.5.png" width="380"><br><b>Ours (E = 0.5, K = 4)</b></td>
-</tr>
-</table>
-
-### Effect of the number of wavelet steps $K$ ($E = 0.5$)
-
-Increasing $K$ compounds the transfer of contrast and texture from the NIR image: shadowed areas become clearer and
-areas such as tree leaves gain much more definition. Increasing $K$ too much (e.g. $K = 8$) can introduce
-artifacts in some images, while images without much added NIR information barely change even for large $K$.
-
-#### Tree
-
-<table>
-<tr>
-<td colspan="1" align="center"><img src="examples/results/0000_country/K1_E0.5.png" width="380"><br>K = 1</td>
-<td colspan="1" align="center"><img src="examples/results/0000_country/K2_E0.5.png" width="380"><br>K = 2</td>
-</tr>
-<tr>
-<td colspan="1" align="center"><img src="examples/results/0000_country/K4_E0.5.png" width="380"><br>K = 4</td>
-<td colspan="1" align="center"><img src="examples/results/0000_country/K8_E0.5.png" width="380"><br>K = 8</td>
-</tr>
-</table>
-
-#### Wall
-
-<table>
-<tr>
-<td colspan="1" align="center"><img src="examples/results/0005_oldbuilding/K1_E0.5.png" width="380"><br>K = 1</td>
-<td colspan="1" align="center"><img src="examples/results/0005_oldbuilding/K2_E0.5.png" width="380"><br>K = 2</td>
-</tr>
-<tr>
-<td colspan="1" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="380"><br>K = 4</td>
-<td colspan="1" align="center"><img src="examples/results/0005_oldbuilding/K8_E0.5.png" width="380"><br>K = 8</td>
-</tr>
-</table>
-
-#### Road
-
-<table>
-<tr>
-<td colspan="1" align="center"><img src="examples/results/0012_street/K1_E0.5.png" width="380"><br>K = 1</td>
-<td colspan="1" align="center"><img src="examples/results/0012_street/K2_E0.5.png" width="380"><br>K = 2</td>
-</tr>
-<tr>
-<td colspan="1" align="center"><img src="examples/results/0012_street/K4_E0.5.png" width="380"><br>K = 4</td>
-<td colspan="1" align="center"><img src="examples/results/0012_street/K8_E0.5.png" width="380"><br>K = 8</td>
-</tr>
-</table>
-
-#### Apartment
-
-<table>
-<tr>
-<td colspan="1" align="center"><img src="examples/results/0069_urban/K1_E0.5.png" width="380"><br>K = 1</td>
-<td colspan="1" align="center"><img src="examples/results/0069_urban/K2_E0.5.png" width="380"><br>K = 2</td>
-</tr>
-<tr>
-<td colspan="1" align="center"><img src="examples/results/0069_urban/K4_E0.5.png" width="380"><br>K = 4</td>
-<td colspan="1" align="center"><img src="examples/results/0069_urban/K8_E0.5.png" width="380"><br>K = 8</td>
-</tr>
-</table>
-
-### Effect of the shadow enhancement level $E$ ($K = 4$)
-
-$E = 0$ uses Zhang's WRM; as $E$ increases, the shadow areas found by the shadow detector become brighter and
-clearer. Most images benefit from low values ($E = 0.25$), some improve further with higher $E$, and $E = 1$ can
-create unnatural lighting in some areas.
-
-#### Tree
-
-<table>
-<tr>
-<td colspan="2" align="center"><img src="examples/results/0000_country/K4_E0.png" width="250"><br>E = 0</td>
-<td colspan="2" align="center"><img src="examples/results/0000_country/K4_E0.25.png" width="250"><br>E = 0.25</td>
-<td colspan="2" align="center"><img src="examples/results/0000_country/K4_E0.5.png" width="250"><br>E = 0.5</td>
-</tr>
-<tr>
-<td colspan="3" align="center"><img src="examples/results/0000_country/K4_E0.75.png" width="380"><br>E = 0.75</td>
-<td colspan="3" align="center"><img src="examples/results/0000_country/K4_E1.png" width="380"><br>E = 1</td>
-</tr>
-</table>
-
-#### Wall
-
-<table>
-<tr>
-<td colspan="2" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.png" width="250"><br>E = 0</td>
-<td colspan="2" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.25.png" width="250"><br>E = 0.25</td>
-<td colspan="2" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.5.png" width="250"><br>E = 0.5</td>
-</tr>
-<tr>
-<td colspan="3" align="center"><img src="examples/results/0005_oldbuilding/K4_E0.75.png" width="380"><br>E = 0.75</td>
-<td colspan="3" align="center"><img src="examples/results/0005_oldbuilding/K4_E1.png" width="380"><br>E = 1</td>
-</tr>
-</table>
-
-#### Road
-
-<table>
-<tr>
-<td colspan="2" align="center"><img src="examples/results/0012_street/K4_E0.png" width="250"><br>E = 0</td>
-<td colspan="2" align="center"><img src="examples/results/0012_street/K4_E0.25.png" width="250"><br>E = 0.25</td>
-<td colspan="2" align="center"><img src="examples/results/0012_street/K4_E0.5.png" width="250"><br>E = 0.5</td>
-</tr>
-<tr>
-<td colspan="3" align="center"><img src="examples/results/0012_street/K4_E0.75.png" width="380"><br>E = 0.75</td>
-<td colspan="3" align="center"><img src="examples/results/0012_street/K4_E1.png" width="380"><br>E = 1</td>
-</tr>
-</table>
-
-#### Apartment
-
-<table>
-<tr>
-<td colspan="2" align="center"><img src="examples/results/0069_urban/K4_E0.png" width="250"><br>E = 0</td>
-<td colspan="2" align="center"><img src="examples/results/0069_urban/K4_E0.25.png" width="250"><br>E = 0.25</td>
-<td colspan="2" align="center"><img src="examples/results/0069_urban/K4_E0.5.png" width="250"><br>E = 0.5</td>
-</tr>
-<tr>
-<td colspan="3" align="center"><img src="examples/results/0069_urban/K4_E0.75.png" width="380"><br>E = 0.75</td>
-<td colspan="3" align="center"><img src="examples/results/0069_urban/K4_E1.png" width="380"><br>E = 1</td>
-</tr>
-</table>
-
-### More examples
-
-Three more scenes from the EPFL dataset are included in [`examples/`](examples) but not shown here:
-**Mountain** (`0000_mountain`), **Building** (`0006_urban`) and **Forest** (`0050_forest`). Each folder in
-[`examples/results/`](examples/results) has the same set of images:
-
-| File | Setting |
-|---|---|
-| `wrm_star_E0.5.png` | Our mask WRM\* with $E = 0.5$ |
-| `K1_E0.png` | $K = 1$, $E = 0$: Zhang et al. |
-| `K1_E0.5.png`, `K2_E0.5.png`, `K4_E0.5.png`, `K8_E0.5.png` | Varying $K$ with $E = 0.5$ |
-| `K4_E0.png`, `K4_E0.25.png`, `K4_E0.75.png`, `K4_E1.png` | Varying $E$ with $K = 4$ |
-
-$\Delta_P$, $\Delta_L$ and $\Delta_S$ for every example and setting are in
-[`examples/results/metrics.csv`](examples/results/metrics.csv).
-
-### Quantitative evaluation
+## Quantitative evaluation
 
 Since the goal is to transfer information from the NIR image into the VIS image, we use the **NIR image as the
 reference** and report how much closer the enhanced image $EN$ gets to it compared to the original VIS image:
@@ -394,7 +208,7 @@ FusionVisNirEnhancement/
 ├── examples/
 │   ├── inputs/                      # VIS/NIR pairs of the seven example scenes (EPFL RGB-NIR dataset)
 │   └── results/
-│       ├── <scene>/                 # WRM* and results for several (K, E) settings
+│       ├── <scene>/                 # WRM*, results for several (K, E) settings, README.md page
 │       └── metrics.csv              # Delta_P, Delta_L, Delta_S for every scene and setting
 ├── results/
 │   └── paper_metrics.csv            # per-image metrics computed for the paper
