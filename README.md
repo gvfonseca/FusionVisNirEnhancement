@@ -26,7 +26,7 @@ shadows and haze. Our method builds on the algorithm of Zhang et al. (CVPR 2008)
 1. **Shadow-enhanced mask (WRM\*).** Zhang's WRM struggles with images with many shadows. We combine it with the
    NIR-based shadow detector of Rüfenacht et al. (TPAMI 2013):
 
-   $$WRM^{*} = \max\big(W,\; E \cdot (1 - U) \cdot U_{bin}\big)$$
+   $$WRM^{*} = \max\big(W, E \cdot (1 - U) \cdot U_{bin}\big)$$
 
    where $W$ is Zhang's WRM (from the saturation and brightness histograms of the VIS image), $U$ is the shadow map
    (inverse probability that a pixel is a shadow), $U_{bin}$ is the binary shadow mask, and $E$ is the
